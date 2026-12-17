@@ -1,0 +1,83 @@
+name: motioncoach-ai
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: motioncoach
+      POSTGRES_PASSWORD: motioncoach
+      POSTGRES_DB: motioncoach
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - motioncoach_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U motioncoach -d motioncoach"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://motioncoach:motioncoach@db:5432/motioncoach
+      APP_ENV: ${APP_ENV:-development}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      AUTH_MODE: ${AUTH_MODE:-local_demo}
+      AUTH_TOKENS: ${AUTH_TOKENS:-{}}
+      INTEGRATIONS_ENABLED: ${INTEGRATIONS_ENABLED:-false}
+      INTEGRATION_APPROVED: ${INTEGRATION_APPROVED:-false}
+      INTEGRATION_DESTINATION: ${INTEGRATION_DESTINATION:-mock}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      METRICS_ENABLED: ${METRICS_ENABLED:-false}
+      MODEL_ASSET_VERSION: ${MODEL_ASSET_VERSION:-pose_landmarker_lite-float16-1}
+    command: >
+      sh -c "alembic upgrade head && python -m app.services.seed &&
+      uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: ./apps/web
+      args:
+        API_ORIGIN: http://api:8000
+    restart: unless-stopped
+    environment:
+      API_ORIGIN: http://api:8000
+      NODE_ENV: production
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # Optional trusted local HTTPS reverse proxy for phone testing (profile "tls").
+  # See docs/LOCAL_HTTPS.md for mkcert certificate creation and device trust steps.
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["tls"]
+    restart: unless-stopped
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./infra/certs:/certs:ro
+    ports:
+      - "443:443"
+      - "80:80"
+    depends_on:
+      - web
+      - api
+
+volumes:
+  motioncoach_pg:

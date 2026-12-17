@@ -1,0 +1,14 @@
+[project]
+name = "motioncoach-pose-eval"
+version = "0.1.0"
+description = "Optional local-only evaluation tooling for MotionCoach AI fixtures and consented video clips."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+video = [
+  "mediapipe>=0.10.20",
+  "opencv-python>=4.10",
+  "numpy>=1.26",
+  "scipy>=1.13",
+]

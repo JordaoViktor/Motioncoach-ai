@@ -1,0 +1,7 @@
+{
+  "model_version": "pose_landmarker_lite-float16-1",
+  "file": "pose_landmarker_lite.task",
+  "source_url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+  "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+  "license_note": "MediaPipe Pose Landmarker model provided by Google under Apache-2.0 (see docs/MODEL_LICENSES.md and model card). Independently licensed from this application; pin and review before redistribution."
+}

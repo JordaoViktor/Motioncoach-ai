@@ -1,0 +1,73 @@
+{
+  "kind": "python_synthetic_fixture_geometry",
+  "manifest": "fixtures/manifest.json",
+  "note": "Synthetic landmarks only; not real-video/model accuracy.",
+  "results": [
+    {
+      "file": "synthetic/biceps-curl-3reps.json",
+      "exercise_id": "biceps-curl",
+      "expected_reps": 3,
+      "frames": 160,
+      "angle_min_deg": 45.0,
+      "angle_max_deg": 165.0,
+      "angle_range_deg": 120.0,
+      "min_visibility": 0.95,
+      "label": "synthetic"
+    },
+    {
+      "file": "synthetic/bodyweight-squat-3reps.json",
+      "exercise_id": "bodyweight-squat",
+      "expected_reps": 3,
+      "frames": 160,
+      "angle_min_deg": 85.0,
+      "angle_max_deg": 170.0,
+      "angle_range_deg": 85.0,
+      "min_visibility": 0.95,
+      "label": "synthetic"
+    },
+    {
+      "file": "synthetic/push-up-3reps.json",
+      "exercise_id": "push-up",
+      "expected_reps": 3,
+      "frames": 160,
+      "angle_min_deg": 80.0,
+      "angle_max_deg": 165.0,
+      "angle_range_deg": 85.0,
+      "min_visibility": 0.95,
+      "label": "synthetic"
+    },
+    {
+      "file": "synthetic/lateral-raise-3reps.json",
+      "exercise_id": "lateral-raise",
+      "expected_reps": 3,
+      "frames": 160,
+      "angle_min_deg": 15.0,
+      "angle_max_deg": 85.0,
+      "angle_range_deg": 70.0,
+      "min_visibility": 0.95,
+      "label": "synthetic"
+    },
+    {
+      "file": "synthetic/plank-hold-6s.json",
+      "exercise_id": "plank",
+      "expected_reps": 0,
+      "frames": 196,
+      "angle_min_deg": 175.0,
+      "angle_max_deg": 175.0,
+      "angle_range_deg": 0.0,
+      "min_visibility": 0.95,
+      "label": "synthetic"
+    },
+    {
+      "file": "synthetic/biceps-curl-static.json",
+      "exercise_id": "biceps-curl",
+      "expected_reps": 0,
+      "frames": 11,
+      "angle_min_deg": 165.0,
+      "angle_max_deg": 165.0,
+      "angle_range_deg": 0.0,
+      "min_visibility": 0.95,
+      "label": "synthetic"
+    }
+  ]
+}

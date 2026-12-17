@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Enable pnpm
+        run: corepack enable
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Setup assets (model + WASM, checksum verified)
+        run: node tools/setup-assets.mjs
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit and component tests
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+      - name: Install Playwright Chromium
+        run: pnpm --filter @motioncoach/web exec playwright install chromium --with-deps
+      - name: E2E (demo mode, manual mode, camera denial, PWA offline)
+        run: pnpm e2e
+
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: motioncoach
+          POSTGRES_PASSWORD: motioncoach
+          POSTGRES_DB: motioncoach_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U motioncoach -d motioncoach_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://motioncoach:motioncoach@localhost:5432/motioncoach_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install Python dependencies (locked)
+        working-directory: apps/api
+        run: uv sync --frozen --python 3.12
+      - name: Ruff
+        working-directory: apps/api
+        run: uv run ruff check app tests
+      - name: Mypy
+        working-directory: apps/api
+        run: uv run mypy app
+      - name: Migrations + seed
+        working-directory: apps/api
+        env:
+          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+          APP_ENV: test
+          AUTH_MODE: bearer
+          AUTH_TOKENS: '{"ci-token":"ci"}'
+        run: |
+          uv run alembic upgrade head
+          uv run alembic check
+          uv run python -m app.services.seed
+      - name: Pytest (PostgreSQL)
+        working-directory: apps/api
+        run: uv run pytest
+
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@v5
+      - name: Enable pnpm
+        run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: Regenerate OpenAPI and TypeScript types
+        run: |
+          cd apps/api && uv sync --frozen --python 3.12 && uv run python -m app.tools.export_openapi
+          cd ../.. && pnpm --filter @motioncoach/contracts generate:api
+      - name: Check generated types are current
+        run: git diff --exit-code packages/contracts/openapi.json packages/contracts/src/api-generated.ts
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Enable pnpm
+        run: corepack enable
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Dependency audit (JS production dependencies)
+        run: pnpm audit --prod --audit-level high
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

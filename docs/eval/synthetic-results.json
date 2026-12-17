@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-17T20:38:34.905Z",
+  "kind": "synthetic_landmarks",
+  "note": "Deterministic synthetic landmarks validate the pure motion engine only. This is NOT a real-video or model accuracy benchmark.",
+  "datasets": 6,
+  "exact_count_rate": 1,
+  "false_positive_datasets": 0,
+  "mean_absolute_error": 0,
+  "tracking_coverage": 1,
+  "engine_latency_ms": {
+    "p50": 0.003208999999998241,
+    "p95": 0.00837500000000091
+  },
+  "results": [
+    {
+      "file": "synthetic/biceps-curl-3reps.json",
+      "exercise_id": "biceps-curl",
+      "kind": "reps",
+      "label": "synthetic",
+      "expected_reps": 3,
+      "detected_reps": 3,
+      "absolute_error": 0,
+      "exact_count": true,
+      "false_reps_when_expected_zero": 0,
+      "partial_reps": 0,
+      "hold_interruptions": 0,
+      "tracking_coverage": 1,
+      "frames": 160,
+      "engine_latency_ms": {
+        "p50": 0.0030420000000077607,
+        "p95": 0.017583999999999378
+      }
+    },
+    {
+      "file": "synthetic/bodyweight-squat-3reps.json",
+      "exercise_id": "bodyweight-squat",
+      "kind": "reps",
+      "label": "synthetic",
+      "expected_reps": 3,
+      "detected_reps": 3,
+      "absolute_error": 0,
+      "exact_count": true,
+      "false_reps_when_expected_zero": 0,
+      "partial_reps": 0,
+      "hold_interruptions": 0,
+      "tracking_coverage": 1,
+      "frames": 160,
+      "engine_latency_ms": {
+        "p50": 0.0028329999999954225,
+        "p95": 0.008459000000001993
+      }
+    },
+    {
+      "file": "synthetic/push-up-3reps.json",
+      "exercise_id": "push-up",
+      "kind": "reps",
+      "label": "synthetic",
+      "expected_reps": 3,
+      "detected_reps": 3,
+      "absolute_error": 0,
+      "exact_count": true,
+      "false_reps_when_expected_zero": 0,
+      "partial_reps": 0,
+      "hold_interruptions": 0,
+      "tracking_coverage": 1,
+      "frames": 160,
+      "engine_latency_ms": {
+        "p50": 0.0038750000000078444,
+        "p95": 0.006083000000003835
+      }
+    },
+    {
+      "file": "synthetic/lateral-raise-3reps.json",
+      "exercise_id": "lateral-raise",
+      "kind": "reps",
+      "label": "synthetic",
+      "expected_reps": 3,
+      "detected_reps": 3,
+      "absolute_error": 0,
+      "exact_count": true,
+      "false_reps_when_expected_zero": 0,
+      "partial_reps": 0,
+      "hold_interruptions": 0,
+      "tracking_coverage": 1,
+      "frames": 160,
+      "engine_latency_ms": {
+        "p50": 0.003457999999994854,
+        "p95": 0.007708000000008042
+      }
+    },
+    {
+      "file": "synthetic/plank-hold-6s.json",
+      "exercise_id": "plank",
+      "kind": "timer_hold",
+      "label": "synthetic",
+      "expected_reps": 0,
+      "detected_reps": 0,
+      "expected_seconds": 6,
+      "detected_seconds": 6,
+      "absolute_error": 0,
+      "exact_count": true,
+      "false_reps_when_expected_zero": 0,
+      "partial_reps": 0,
+      "hold_interruptions": 0,
+      "tracking_coverage": 1,
+      "frames": 196,
+      "engine_latency_ms": {
+        "p50": 0.002292000000011285,
+        "p95": 0.005791999999999575
+      }
+    },
+    {
+      "file": "synthetic/biceps-curl-static.json",
+      "exercise_id": "biceps-curl",
+      "kind": "reps",
+      "label": "synthetic",
+      "expected_reps": 0,
+      "detected_reps": 0,
+      "absolute_error": 0,
+      "exact_count": true,
+      "false_reps_when_expected_zero": 0,
+      "partial_reps": 0,
+      "hold_interruptions": 0,
+      "tracking_coverage": 1,
+      "frames": 11,
+      "engine_latency_ms": {
+        "p50": 0.0026249999999947704,
+        "p95": 0.0072499999999990905
+      }
+    }
+  ]
+}

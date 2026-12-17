@@ -1,0 +1,19 @@
+[project]
+name = "motioncoach-mcp"
+version = "0.1.0"
+description = "Optional read-only MCP server for MotionCoach AI workout summaries (no write tools, no raw video/landmarks)."
+requires-python = ">=3.12"
+dependencies = [
+  "mcp>=1.9,<2.0",
+  "httpx>=0.28,<1.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<9.0",
+  "pytest-asyncio>=0.25,<1.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

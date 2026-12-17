@@ -1,0 +1,9 @@
+# Local trusted HTTPS reverse proxy for phone testing.
+# Create certificates with mkcert (see docs/LOCAL_HTTPS.md) and place them in
+# infra/certs/motioncoach.local.pem and infra/certs/motioncoach.local-key.pem.
+# Replace motioncoach.local with your LAN hostname that resolves to this Mac.
+motioncoach.local {
+  tls /certs/motioncoach.local.pem /certs/motioncoach.local-key.pem
+  encode zstd gzip
+  reverse_proxy web:3000
+}

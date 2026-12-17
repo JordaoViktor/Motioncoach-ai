@@ -1,0 +1,83 @@
+{
+  "generated_by": "packages/motion-engine/scripts/write-fixtures.ts",
+  "datasets": [
+    {
+      "file": "synthetic/biceps-curl-3reps.json",
+      "exercise_id": "biceps-curl",
+      "label": "synthetic",
+      "camera_view": "side",
+      "expected_reps": 3,
+      "kind": "reps",
+      "rule_version": "curl-v1",
+      "model_version": "synthetic-landmarks",
+      "frames": 160,
+      "duration_ms": 5300,
+      "notes": "Deterministic synthetic landmark sequence. Not a real-video accuracy benchmark; validates the motion engine and shared fixture tooling."
+    },
+    {
+      "file": "synthetic/bodyweight-squat-3reps.json",
+      "exercise_id": "bodyweight-squat",
+      "label": "synthetic",
+      "camera_view": "side",
+      "expected_reps": 3,
+      "kind": "reps",
+      "rule_version": "squat-v1",
+      "model_version": "synthetic-landmarks",
+      "frames": 160,
+      "duration_ms": 5300,
+      "notes": "Deterministic synthetic landmark sequence. Not a real-video accuracy benchmark; validates the motion engine and shared fixture tooling."
+    },
+    {
+      "file": "synthetic/push-up-3reps.json",
+      "exercise_id": "push-up",
+      "label": "synthetic",
+      "camera_view": "side",
+      "expected_reps": 3,
+      "kind": "reps",
+      "rule_version": "pushup-v1",
+      "model_version": "synthetic-landmarks",
+      "frames": 160,
+      "duration_ms": 5300,
+      "notes": "Deterministic synthetic landmark sequence. Not a real-video accuracy benchmark; validates the motion engine and shared fixture tooling."
+    },
+    {
+      "file": "synthetic/lateral-raise-3reps.json",
+      "exercise_id": "lateral-raise",
+      "label": "synthetic",
+      "camera_view": "front",
+      "expected_reps": 3,
+      "kind": "reps",
+      "rule_version": "lateral-raise-v1",
+      "model_version": "synthetic-landmarks",
+      "frames": 160,
+      "duration_ms": 5300,
+      "notes": "Deterministic synthetic landmark sequence. Not a real-video accuracy benchmark; validates the motion engine and shared fixture tooling."
+    },
+    {
+      "file": "synthetic/plank-hold-6s.json",
+      "exercise_id": "plank",
+      "label": "synthetic",
+      "camera_view": "side",
+      "expected_reps": 0,
+      "expected_seconds": 6,
+      "kind": "timer_hold",
+      "rule_version": "plank-v1",
+      "model_version": "synthetic-landmarks",
+      "frames": 196,
+      "duration_ms": 6500,
+      "notes": "Deterministic synthetic isometric hold (Phase 2 plank timer). Not a real-video accuracy benchmark."
+    },
+    {
+      "file": "synthetic/biceps-curl-static.json",
+      "exercise_id": "biceps-curl",
+      "label": "synthetic",
+      "camera_view": "side",
+      "expected_reps": 0,
+      "rule_version": "curl-v1",
+      "model_version": "synthetic-landmarks",
+      "frames": 11,
+      "duration_ms": 330,
+      "notes": "Static start pose; expected zero reps (false-positive guard)."
+    }
+  ]
+}

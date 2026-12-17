@@ -1,0 +1,90 @@
+{
+  "kind": "real_pose_model_static_fake_camera",
+  "generated_at": "2026-12-17",
+  "environment": {
+    "machine": "Apple M4 Pro, arm64, macOS 27.2.1",
+    "browser": "Chromium 160.0.8195.19 via Playwright 1.66.0 (headless)",
+    "node": "24.22.2",
+    "model": "pose_landmarker_lite-float16-1 (pose_landmarker_lite.task sha256 59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a)",
+    "delegate": "CPU (WASM, worker)",
+    "target_inference_fps": 12
+  },
+  "limitations": [
+    "Static still images looped through Chromium fake camera; no live human motion and no rep counting accuracy claim.",
+    "No physical iPhone/Android hardware was available in this environment; device checklist remains required.",
+    "Performance measured on Apple M4 Pro headless Chromium; phone performance will differ and must be measured on target hardware.",
+    "These are local-only measurements and are not medical or technique validation."
+  ],
+  "runs": [
+    {
+      "asset_title": "File:Park Ranger in Ryan Mountain Yoga Pose (50696211892).jpg",
+      "asset_license": "Public domain",
+      "license_note": "Public domain; author Joshua Tree National Park (Flickr/NPS).",
+      "source": "https://commons.wikimedia.org/wiki/File:Park_Ranger_in_Ryan_Mountain_Yoga_Pose_(50696211892).jpg",
+      "method": "Local Chromium fake-camera feeding a 640x480 Y4M clip derived from a public-domain/CC0 still image, through the real app UI (Next.js production build, MediaPipe Pose Landmarker Lite worker, CPU/WASM). No network upload of video/frames.",
+      "run_timestamp": "2026-12-17T20:01:09.883Z",
+      "ok": true,
+      "metrics": {
+        "overlayPixels": 3174,
+        "inferenceFps": 10,
+        "p95InferenceMs": 17.4,
+        "droppedFrames": 0,
+        "trackingCoveragePct": 100,
+        "delegate": "CPU",
+        "provider": "worker",
+        "model": "pose_landmarker_lite-float16-1"
+      },
+      "tracking_text": "Rastreamento ativo",
+      "angle_text": "178\u00b0",
+      "overlay_pixels": 3174,
+      "page_errors": [],
+      "console_errors": [
+        "INFO: Created TensorFlow Lite XNNPACK delegate for CPU.",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failed_responses": [
+        {
+          "status": 404,
+          "url": "http://localhost:3100/api/v1/sync"
+        }
+      ],
+      "screenshot": "docs/screenshots/real-pose-ranger-publicdomain.png",
+      "notes": "Static image loop. Validates model load, worker pipeline, landmark overlay and inference latency/tracking coverage; it does not validate rep-count accuracy on live human motion. /api/v1/sync 404 is expected because the backend was stopped (offline outbox behavior)."
+    },
+    {
+      "asset_title": "File:Woman yoga pose.jpg",
+      "asset_license": "CC0",
+      "license_note": "CC0 Public Domain Dedication; BodyBendYoga/Nappy.co.",
+      "source": "https://commons.wikimedia.org/wiki/File:Woman_yoga_pose.jpg",
+      "method": "Local Chromium fake-camera feeding a 640x480 Y4M clip derived from a public-domain/CC0 still image, through the real app UI (Next.js production build, MediaPipe Pose Landmarker Lite worker, CPU/WASM). No network upload of video/frames.",
+      "run_timestamp": "2026-12-17T20:01:25.183Z",
+      "ok": true,
+      "metrics": {
+        "overlayPixels": 2660,
+        "inferenceFps": 10,
+        "p95InferenceMs": 18.2,
+        "droppedFrames": 0,
+        "trackingCoveragePct": 100,
+        "delegate": "CPU",
+        "provider": "worker",
+        "model": "pose_landmarker_lite-float16-1"
+      },
+      "tracking_text": "Rastreamento ativo",
+      "angle_text": "23\u00b0",
+      "overlay_pixels": 2660,
+      "page_errors": [],
+      "console_errors": [
+        "INFO: Created TensorFlow Lite XNNPACK delegate for CPU.",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failed_responses": [
+        {
+          "status": 404,
+          "url": "http://localhost:3100/api/v1/sync"
+        }
+      ],
+      "screenshot": "docs/screenshots/real-pose-yoga-cc0.png",
+      "notes": "Static image loop. Validates model load, worker pipeline, landmark overlay and inference latency/tracking coverage; it does not validate rep-count accuracy on live human motion. /api/v1/sync 404 is expected because the backend was stopped (offline outbox behavior)."
+    }
+  ]
+}

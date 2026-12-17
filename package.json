@@ -1,0 +1,19 @@
+{
+  "name": "motioncoach-ai",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @motioncoach/web dev",
+    "build": "pnpm --filter @motioncoach/web build",
+    "lint": "pnpm --filter @motioncoach/motion-engine lint && pnpm --filter @motioncoach/web lint",
+    "typecheck": "pnpm --filter @motioncoach/motion-engine typecheck && pnpm --filter @motioncoach/web typecheck",
+    "test": "pnpm --filter @motioncoach/motion-engine test && pnpm --filter @motioncoach/web test",
+    "e2e": "pnpm --filter @motioncoach/web e2e",
+    "setup:assets": "node tools/setup-assets.mjs",
+    "fixtures:generate": "pnpm --filter @motioncoach/motion-engine fixtures:generate"
+  },
+  "devDependencies": {
+    "prettier": "3.4.2"
+  }
+}
